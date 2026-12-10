@@ -1,0 +1,13 @@
+.build/
+dist/
+Thumbs.db
+Desktop.ini
+assets/bg1/
+assets/bg2/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.log
+*.tmp

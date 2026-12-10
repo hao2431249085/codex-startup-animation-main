@@ -1,0 +1,122 @@
+/* Keep the chosen image on the real Codex page, under its React surfaces. */
+html[data-aemeath-skin] {
+  --aemeath-base: 20 18 24;
+  --app-color-background-surface: transparent;
+  --app-color-background-surface-under: transparent;
+  --app-color-background-editor-opaque: rgb(var(--aemeath-base) / .28);
+  --app-color-background-card: rgb(var(--aemeath-base) / .28);
+  --color-token-side-bar-background: transparent;
+  --color-token-bg-primary: transparent;
+  --color-token-main-surface-primary: transparent;
+  --color-token-main-surface-secondary: transparent;
+  --color-token-sidebar-surface-primary: transparent;
+  --main-surface-primary: transparent;
+  --main-surface-secondary: transparent;
+  --sidebar-surface-primary: transparent;
+  --color-surface: transparent;
+  --color-surface-secondary: transparent;
+  --color-surface-tertiary: rgb(var(--aemeath-base) / .28);
+  --chat-background-color: transparent;
+  --composer-background-color: rgb(var(--aemeath-base) / .68);
+  --app-shell-panel-background: transparent;
+  --app-shell-tab-background: rgb(var(--aemeath-base) / .28);
+  background-color: rgb(var(--aemeath-base)) !important;
+  background-image:
+    linear-gradient(rgb(var(--aemeath-base) / var(--aemeath-wash, .26)), rgb(var(--aemeath-base) / var(--aemeath-wash, .26))),
+    var(--aemeath-wallpaper) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+html[data-aemeath-skin][data-theme="light"],
+html[data-aemeath-skin]:has(body[data-theme="light"]) {
+  --aemeath-base: 250 248 251;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-aemeath-skin]:not([data-theme="dark"]):not(:has(body[data-theme="dark"])) {
+    --aemeath-base: 250 248 251;
+  }
+}
+
+html[data-aemeath-skin] body {
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+html[data-aemeath-skin] :is(
+  #root,
+  [data-app-shell-frame],
+  [data-app-shell-page-surface="true"],
+  [data-app-shell-root],
+  main,
+  [class*="app-shell"],
+  [class*="main-surface"]
+) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html[data-aemeath-skin] body > div,
+html[data-aemeath-skin] #root > div,
+html[data-aemeath-skin] #root > div > div,
+html[data-aemeath-skin] [data-app-shell-frame] > * {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html[data-aemeath-skin] .app-shell-left-panel {
+  background-color: rgb(var(--aemeath-base) / .18) !important;
+}
+
+/* The control remains available after the startup frame has gone away. */
+#aemeath-extension-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  background: #08060d !important;
+  z-index: 2147483647 !important;
+}
+
+#aemeath-wallpaper-settings {
+  all: initial !important;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  display: grid !important;
+  width: 38px !important;
+  height: 38px !important;
+  place-items: center !important;
+  border: 1px solid rgb(210 185 205 / .45) !important;
+  border-radius: 50% !important;
+  background: rgb(28 24 32 / .84) !important;
+  color: #f4eaf1 !important;
+  font: 18px/1 system-ui, sans-serif !important;
+  cursor: pointer !important;
+  opacity: .76 !important;
+  box-shadow: 0 2px 14px rgb(0 0 0 / .25) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+#aemeath-wallpaper-settings:hover,
+#aemeath-wallpaper-settings:focus-visible {
+  opacity: 1 !important;
+  outline: 2px solid #e8bfd5 !important;
+  outline-offset: 3px !important;
+}
+
+#aemeath-wallpaper-settings[hidden] {
+  display: none !important;
+}
