@@ -1,29 +1,42 @@
-# Windows launcher
+# Windows 启动器说明
 
-The launcher starts the installed OpenAI Codex app through its registered Windows app identity and attaches the animation to its main page. It uses the app's bundled Node runtime, so Edge and separate Node.js installs are not needed.
+本启动器通过 Windows 已注册的应用标识打开官方 Codex，并将动画接入 Codex 主页面。它使用 Codex 应用自带的 Node 运行环境，不需要单独安装 Node.js 或 Edge。
 
-## Install
+## 安装
 
-From the project folder, run in PowerShell:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows\Install-Windows.ps1
-```
-
-The installer creates a Start Menu shortcut and a Desktop shortcut. It does not add a logon task or background monitor.
-
-## Launch behavior
-
-- A fresh launch opens Codex with a temporary loopback-only debugging port. The launcher attempts to hide its window until the animation layer attaches; a brief loading frame may still appear on some systems. It verifies that the port belongs to the signed Codex executable.
-- The animation is a borderless, viewport-sized iframe inside Codex. It does not create a separate Edge window.
-- When playback ends, the iframe is removed. The selected wallpaper remains on Codex, and a gear button appears at the lower-right corner to reopen settings. **Ctrl+Alt+B** also opens settings.
-- If Codex is already running from this launcher, the shortcut replays the animation in that window. If Codex is open without the launcher's local debugging connection, the launcher leaves that window alone and explains that it must be closed before a fresh animated launch. When no Codex window is open but hidden processes remain from a closed session, the launcher clears those stale processes and starts a fresh animated session.
-- If attachment fails, Codex remains usable and the launcher writes details to `%LOCALAPPDATA%\CodexStartupAnimation\launcher.log`.
-
-The official app package is not modified. Windows app updates may change the internal page structure; if that happens, the launcher can be adapted without replacing Codex files.
-
-## Remove shortcuts
+在项目根目录打开 PowerShell，运行：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows\Uninstall-Windows.ps1
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\windows\Install-Windows.ps1
 ```
+
+安装程序会创建桌面和开始菜单快捷方式，不会添加登录任务或常驻后台监控。安装后请保持项目文件夹位置不变；如果移动了文件夹，请重新运行安装脚本。
+
+## 启动流程
+
+- 新启动时，启动器为 Codex 创建仅监听 `127.0.0.1` 的临时调试端口，并确认该端口属于已签名的 Codex 程序。
+- 启动器会尝试在动画接入前隐藏 Codex 窗口，再显示动画。部分电脑仍可能短暂出现 Codex 加载画面。
+- 动画显示在 Codex 窗口内的无边框 iframe 中，不会另外打开 Edge 或全屏播放器。
+- 动画结束后，iframe 会移除；所选背景和右下角设置入口会保留。可按 **Ctrl+Alt+B** 再次打开设置。
+- 如果 Codex 是通过本启动器打开的，快捷方式会在现有窗口重播动画。
+- 如果已有 Codex 窗口是普通方式打开的，启动器会提示先退出 Codex。若只剩已关闭窗口后的隐藏进程，启动器会尝试清理残留进程后重新启动。
+
+## 故障日志
+
+启动器日志位于：
+
+```text
+%LOCALAPPDATA%\CodexStartupAnimation\launcher.log
+```
+
+如果接入失败，Codex 安装文件不会被修改。官方应用更新可能改变内部页面结构或调试能力，届时需要相应调整启动器。
+
+## 卸载快捷方式
+
+在项目根目录运行：
+
+```powershell
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File .\windows\Uninstall-Windows.ps1
+```
+
+此脚本只移除本项目创建的桌面和开始菜单快捷方式。
